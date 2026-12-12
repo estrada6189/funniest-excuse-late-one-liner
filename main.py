@@ -20,6 +20,13 @@ def main() -> None:
     assert "\n" not in LINE, "line must contain no newline"
     assert 1 <= len(LINE) <= 120, f"line must be 1-120 chars, got {len(LINE)}"
     assert LINE == LINE.strip(), "line must have no leading/trailing whitespace"
+    # Originality gate: never a generic template excuse.
+    assert "traffic was bad" not in LINE.lower(), (
+        "line must not be the generic 'traffic was bad' template"
+    )
+    assert "my alarm didn't go off" not in LINE.lower(), (
+        "line must not be the generic alarm template"
+    )
 
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
